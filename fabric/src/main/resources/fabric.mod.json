@@ -1,10 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "pehkui-rebuilt",
-	"provides":
-	[
-		"pehkui"
-	],
+	"id": "pehkui",
 	"name": "Pehkui Rebuilt",
 	"version": "${version}",
 	"description": "Allows resizing of most entities. Pehkui Rebuilt is an independent rebuild of Pehkui.",
