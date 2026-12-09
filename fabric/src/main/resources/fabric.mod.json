@@ -29,8 +29,8 @@
 	"environment": "*",
 	"depends":
 	{
-		"minecraft": ">=26.4-pre.2 <=26.4-rc.1",
-		"fabricloader": ">=0.14.0",
+		"minecraft": "26.4",
+		"fabricloader": ">=0.20.1",
 		"fabric-api-base": "*"
 	},
 	"entrypoints":

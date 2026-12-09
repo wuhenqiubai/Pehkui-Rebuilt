@@ -66,8 +66,6 @@ subprojects {
 				from components.java
 			}
 		}
-		repositories {
-			// 发布到本地 Maven（build-all-branches.sh publish 用），publishToMavenLocal 亦可达
-		}
+		repositories {}
 	}
 }
