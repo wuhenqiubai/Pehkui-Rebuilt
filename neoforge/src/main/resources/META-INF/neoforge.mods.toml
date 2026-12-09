@@ -21,7 +21,7 @@ config="${mod_id}-neoforge.mixins.json"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[26.4,)"
+    versionRange="[26.4.0.0-beta,)"
     ordering="NONE"
     side="BOTH"
 

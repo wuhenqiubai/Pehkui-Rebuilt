@@ -2,7 +2,9 @@ package virtuoel.pehkui.neoforge;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import virtuoel.pehkui.Pehkui;
@@ -21,14 +23,17 @@ import virtuoel.pehkui.util.VanillaScaleSyncBack;
 @Mod(Pehkui.MOD_ID)
 public class PehkuiNeoForge
 {
-	public PehkuiNeoForge(final IEventBus modEventBus)
+	public PehkuiNeoForge(final IEventBus modEventBus, final ModContainer modContainer)
 	{
 		Platform.setInstance(new PlatformImpl());
 
 		ScaleTypes.INVALID.getClass();
 		ScaleOperations.NOOP.getClass();
 
-		PehkuiConfig.BUILDER.config.get();
+		modContainer.registerConfig(ModConfig.Type.CLIENT, PehkuiConfig.clientSpec);
+		modContainer.registerConfig(ModConfig.Type.LOCAL, PehkuiConfig.commonSpec);
+		modContainer.registerConfig(ModConfig.Type.SYNCED, PehkuiConfig.serverSpec);
+		modEventBus.register(PehkuiConfig.class);
 
 		CommandUtilsImpl.register(modEventBus);
 
