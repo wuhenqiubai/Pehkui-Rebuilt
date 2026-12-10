@@ -7,7 +7,7 @@ modId="${mod_id}"
 version="${version}"
 displayName="${mod_name}"
 iconFile="assets/pehkui/icon.png"
-authors="wuhenqiubai"
+authors="wuhenqiubai,Virtuoel"
 description='''
 Allows resizing of most entities. Pehkui Rebuilt is an independent rebuild of Pehkui.
 '''
@@ -21,13 +21,13 @@ config="${mod_id}-neoforge.mixins.json"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[26.4.0.0-beta,)"
+    versionRange="${neoforge_version_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
     type="required"
-    versionRange="${minecraft_version_range}"
+    versionRange="${minecraft_version_range_neoforge}"
     ordering="NONE"
     side="BOTH"
