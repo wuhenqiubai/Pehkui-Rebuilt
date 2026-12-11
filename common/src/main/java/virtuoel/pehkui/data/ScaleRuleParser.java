@@ -318,14 +318,14 @@ public final class ScaleRuleParser
 
 		final JsonObject conditionsObj = conditions.getAsJsonObject();
 
-		if (!conditionsObj.has("entity_type"))
+		if (!conditionsObj.has("type"))
 		{
 			return null;
 		}
 
 		try
 		{
-			final EntityTypePredicate typePredicate = EntityTypePredicate.CODEC.parse(ops, conditionsObj.get("entity_type")).getOrThrow();
+			final EntityTypePredicate typePredicate = EntityTypePredicate.CODEC.parse(ops, conditionsObj.get("type")).getOrThrow();
 			final List<EntityType<?>> types = new ArrayList<>();
 
 			for (final Holder<EntityType<?>> holder : typePredicate.types())
