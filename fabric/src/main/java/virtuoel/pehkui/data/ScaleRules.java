@@ -194,6 +194,11 @@ public final class ScaleRules
 
 	private static boolean resourceConditionsMatch(JsonObject json, RegistryOps<JsonElement> ops)
 	{
+		if (!ScaleRuleConditions.modsLoaded(json))
+		{
+			return false;
+		}
+
 		if (!json.has(ResourceConditions.CONDITIONS_KEY))
 		{
 			return true;

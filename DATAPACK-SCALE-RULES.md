@@ -79,6 +79,7 @@ verbatim. The ready-to-use examples are further down.
 | `scale_type` + `value`   | *alt*    | Legacy single-scale form: `"scale_type": "pehkui:width", "value": 0.5`.                   |
 | `priority`               | no       | Ordering when several rules match; see [Stacking](#multiple-rules-stack). Default `0`.    |
 | `fabric:load_conditions` | no       | Fabric resource conditions; the rule is skipped if not met.                               |
+| `required_mods`          | no       | Mod ids that must all be loaded. Read on **both** loaders, no namespace prefix.            |
 
 \* At least one scale or modifier has to **survive parsing** — this is checked on the parsed result, not on
 whether the fields are present, so an empty `"scales": {}` counts as none. A rule that yields neither is
@@ -258,6 +259,9 @@ The pack ships for both loaders, and each reads a **different key**:
 |----------|--------------------------------|
 | Fabric   | `fabric:load_conditions`       |
 | NeoForge | `neoforge:conditions` **and** `fabric:load_conditions` |
+
+`required_mods` is the prefix-free option: it is read by both loaders, so one rule file can gate on mod
+presence without a platform-specific key.
 
 A rule carrying only the key the running loader does not read has it **silently ignored** — a rule you
 intended to be conditional will load unconditionally.
