@@ -19,7 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.fml.ModList;
-import virtuoel.pehkui.data.ScaleRuleConditions;
 import net.neoforged.neoforge.common.conditions.ConditionalOps;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import virtuoel.pehkui.Pehkui;
@@ -212,11 +211,6 @@ public final class ScaleRules
 
 	private static boolean resourceConditionsMatch(JsonObject json, RegistryOps<JsonElement> ops)
 	{
-		if (!ScaleRuleConditions.modsLoaded(json))
-		{
-			return false;
-		}
-
 		return neoforgeConditionsMatch(json, ops) && fabricLoadConditionsMatch(json);
 	}
 
