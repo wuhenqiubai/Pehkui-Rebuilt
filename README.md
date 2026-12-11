@@ -91,7 +91,7 @@ Pehkui Rebuilt supports resizing entities through datapacks via `data/<namespace
 
 This feature is experimental and its performance, availability, and stability are not guaranteed.
 
-See [DATAPACK-SCALE-RULES.md](DATAPACK-SCALE-RULES.md) for the full JSON format, conditions, scale types, behavior, and safety limits.
+See the [Datapack Scale Rules wiki page](https://github.com/wuhenqiubai/Pehkui-Rebuilt/wiki/Datapack-Scale-Rules) for the full JSON format, conditions, scale types, behavior, and safety limits.
 
 ## Building
 
