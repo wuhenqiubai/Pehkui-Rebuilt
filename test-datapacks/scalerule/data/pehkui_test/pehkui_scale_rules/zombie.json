@@ -1,0 +1,9 @@
+{
+	"name": "Gametest zombies are half width",
+	"conditions": {
+		"minecraft:entity_type": "minecraft:zombie"
+	},
+	"scales": {
+		"pehkui:width": 0.5
+	}
+}

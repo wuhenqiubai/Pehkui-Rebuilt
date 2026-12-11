@@ -12,12 +12,14 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,6 +34,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import virtuoel.pehkui.api.ScaleType;
+import virtuoel.pehkui.command.argument.ScaleTypeArgumentType;
 import virtuoel.pehkui.network.DebugPayload;
 import virtuoel.pehkui.util.CommandUtils;
 import virtuoel.pehkui.util.ConfigSyncUtils;
@@ -113,12 +117,41 @@ public class DebugCommand
 					.then(Commands.literal("run_tests")
 						.executes(DebugCommand::runTests)
 					)
+					.then(Commands.literal("assert_scale")
+						.then(Commands.argument("targets", EntityArgument.entities())
+							.then(Commands.argument("scale_type", ScaleTypeArgumentType.scaleType())
+								.then(Commands.argument("value", FloatArgumentType.floatArg())
+									.executes(DebugCommand::assertScale)
+								)
+							)
+						)
+					)
 				);
 		}
 		
 		commandDispatcher.register(builder);
 	}
 	
+	
+	private static int assertScale(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		final Collection<? extends Entity> entities = EntityArgument.getEntities(context, "targets");
+		final ScaleType type = ScaleTypeArgumentType.getScaleTypeArgument(context, "scale_type");
+		final float expected = FloatArgumentType.getFloat(context, "value");
+
+		for (final Entity entity : entities)
+		{
+			final float actual = type.getScaleData(entity).getScale();
+
+			if (Math.abs(actual - expected) > 1.0E-3F)
+			{
+				throw new AssertionError("Expected " + type + " scale " + expected + " on " + entity + " but got " + actual);
+			}
+		}
+
+		return entities.size();
+	}
+
 	private static final Collection<UUID> MARKED_UUIDS = new HashSet<>();
 	private static final Collection<String> MARKED_USERNAMES = new HashSet<>();
 	

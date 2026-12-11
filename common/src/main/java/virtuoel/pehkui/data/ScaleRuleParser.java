@@ -317,15 +317,16 @@ public final class ScaleRuleParser
 		}
 
 		final JsonObject conditionsObj = conditions.getAsJsonObject();
+		final JsonElement entityType = conditionsObj.has("entity_type") ? conditionsObj.get("entity_type") : conditionsObj.get("minecraft:entity_type");
 
-		if (!conditionsObj.has("entity_type"))
+		if (entityType == null)
 		{
 			return null;
 		}
 
 		try
 		{
-			final EntityTypePredicate typePredicate = EntityTypePredicate.CODEC.parse(ops, conditionsObj.get("entity_type")).getOrThrow();
+			final EntityTypePredicate typePredicate = EntityTypePredicate.CODEC.parse(ops, entityType).getOrThrow();
 			final List<EntityType<?>> types = new ArrayList<>();
 
 			for (final Holder<EntityType<?>> holder : typePredicate.types())
