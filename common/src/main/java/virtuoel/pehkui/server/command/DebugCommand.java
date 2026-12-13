@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.arguments.FloatArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -120,7 +120,7 @@ public class DebugCommand
 					.then(Commands.literal("assert_scale")
 						.then(Commands.argument("targets", EntityArgument.entities())
 							.then(Commands.argument("scale_type", ScaleTypeArgumentType.scaleType())
-								.then(Commands.argument("value", FloatArgumentType.floatArg())
+								.then(Commands.argument("value", FloatArgument.floatArg())
 									.executes(DebugCommand::assertScale)
 								)
 							)
@@ -137,7 +137,7 @@ public class DebugCommand
 	{
 		final Collection<? extends Entity> entities = EntityArgument.getEntities(context, "targets");
 		final ScaleType type = ScaleTypeArgumentType.getScaleTypeArgument(context, "scale_type");
-		final float expected = FloatArgumentType.getFloat(context, "value");
+		final float expected = FloatArgument.getFloat(context, "value");
 
 		for (final Entity entity : entities)
 		{
@@ -157,7 +157,7 @@ public class DebugCommand
 	
 	public static boolean unmarkEntityForScaleReset(final Entity entity, final CompoundTag nbt)
 	{
-		if (entity instanceof Player && MARKED_USERNAMES.remove(((Player) entity).getName().getString().toLowerCase(Locale.ROOT)))
+		if (entity instanceof Player && MARKED_USERNAMES.remove(entity.getName().getString().toLowerCase(Locale.ROOT)))
 		{
 			return true;
 		}
@@ -201,7 +201,7 @@ public class DebugCommand
 		{
 			w.setBlockAndUpdate(mut, Blocks.POLISHED_ANDESITE.defaultBlockState());
 			final Entity e = t.create(w, EntitySpawnReason.COMMAND);
-			
+
 			e.absSnapTo(mut.getX() + 0.5, mut.getY() + 1, mut.getZ() + 0.5, opposite.toYRot(), 0);
 			e.snapTo(mut.getX() + 0.5, mut.getY() + 1, mut.getZ() + 0.5, opposite.toYRot(), 0);
 			e.setYHeadRot(opposite.toYRot());
@@ -223,11 +223,10 @@ public class DebugCommand
 		return 1;
 	}
 	
-	public static enum PacketType
+	public enum PacketType
 	{
 		MIXIN_AUDIT,
 		GARBAGE_COLLECT
-		;
 	}
 	
 	private static int runMixinTests(CommandContext<CommandSourceStack> context) throws CommandSyntaxException

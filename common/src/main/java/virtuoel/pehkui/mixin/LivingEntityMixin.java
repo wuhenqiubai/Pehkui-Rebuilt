@@ -16,7 +16,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.damagesource.DamageSource;
@@ -242,6 +241,19 @@ public abstract class LivingEntityMixin
 		return ScaleUtils.getScaledDimensions(original, self);
 	}
 
+	@ModifyExpressionValue(method = "handleRelativeFrictionAndCalculateMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getFrictionInfluencedSpeed(F)F"))
+	private float pehkui$moveRelative$walkingSpeed(float original)
+	{
+		if (!((LivingEntity) (Object) this).onGround())
+		{
+			return original;
+		}
+
+		final float scale = ScaleUtils.getWalkingSpeedScale((Entity) (Object) this);
+		
+		return scale != 1.0F ? scale * original : original;
+	}
+	
 	@ModifyReturnValue(method = "getJumpPower(F)F", at = @At("RETURN"))
 	private float pehkui$getJumpPower(float original)
 	{

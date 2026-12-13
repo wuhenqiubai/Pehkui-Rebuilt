@@ -24,6 +24,7 @@ public class ScaleTypes
 	public static final ScaleType VISIBILITY = register("visibility", ScaleModifiers.BASE_MULTIPLIER, ScaleModifiers.VANILLA_SCALE_DIVISOR);
 	public static final ScaleType JUMP_HEIGHT = register("jump_height");
 	public static final ScaleType FLIGHT = register("flight");
+	public static final ScaleType WALKING_SPEED = register("walking_speed");
 	public static final ScaleType REACH = register("reach", ScaleModifiers.BASE_MULTIPLIER, ScaleModifiers.VANILLA_SCALE_DIVISOR);
 	public static final ScaleType BLOCK_REACH = register("block_reach", ScaleModifiers.REACH_MULTIPLIER);
 	public static final ScaleType ENTITY_REACH = register("entity_reach", ScaleModifiers.REACH_MULTIPLIER);

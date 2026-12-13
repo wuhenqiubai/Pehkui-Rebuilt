@@ -16,7 +16,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.util.Mth;
@@ -528,6 +527,16 @@ public class ScaleUtils
 	public static float getFlightScale(Entity entity, float tickDelta)
 	{
 		return getTypedScale(entity, ScaleTypes.FLIGHT, tickDelta);
+	}
+	
+	public static float getWalkingSpeedScale(Entity entity)
+	{
+		return getWalkingSpeedScale(entity, 1.0F);
+	}
+	
+	public static float getWalkingSpeedScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.WALKING_SPEED, tickDelta);
 	}
 	
 	public static float getBlockReachScale(Entity entity)
