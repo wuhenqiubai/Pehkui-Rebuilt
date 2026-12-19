@@ -549,6 +549,16 @@ public class ScaleUtils
 		return getTypedScale(entity, ScaleTypes.SWIMMING_SPEED, tickDelta);
 	}
 
+	public static float getLavaSwimmingSpeedScale(Entity entity)
+	{
+		return getLavaSwimmingSpeedScale(entity, 1.0F);
+	}
+
+	public static float getLavaSwimmingSpeedScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.LAVA_SWIMMING_SPEED, tickDelta);
+	}
+
 	public static float getPickupRangeScale(Entity entity)
 	{
 		return getPickupRangeScale(entity, 1.0F);

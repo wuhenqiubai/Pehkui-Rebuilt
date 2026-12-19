@@ -263,6 +263,14 @@ public abstract class LivingEntityMixin
 		return scale != 1.0F ? speed * scale : speed;
 	}
 
+	@ModifyArg(method = "travelInLava(Lnet/minecraft/world/phys/Vec3;DZD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V"), index = 0)
+	private float pehkui$travelInLava$lavaSwimmingSpeed(float speed)
+	{
+		final float scale = ScaleUtils.getLavaSwimmingSpeedScale((Entity) (Object) this);
+
+		return scale != 1.0F ? speed * scale : speed;
+	}
+
 	@ModifyExpressionValue(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
 	private double pehkui$knockback$knockbackResistance(double original)
 	{

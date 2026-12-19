@@ -43,6 +43,7 @@ public class ScaleTypes
 	public static final ScaleType KNOCKBACK_RESISTANCE = register("knockback_resistance");
 	public static final ScaleType HUNGER_DRAIN = register("hunger_drain");
 	public static final ScaleType ARMOR = register("armor");
+	public static final ScaleType LAVA_SWIMMING_SPEED = register("lava_swimming_speed");
 	
 	private static ScaleType register(Identifier id, ScaleType.Builder builder)
 	{

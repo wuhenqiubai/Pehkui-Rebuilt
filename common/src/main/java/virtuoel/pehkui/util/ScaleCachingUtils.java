@@ -24,6 +24,7 @@ public class ScaleCachingUtils
 		ScaleTypes.KNOCKBACK_RESISTANCE,
 		ScaleTypes.HUNGER_DRAIN,
 		ScaleTypes.ARMOR,
+		ScaleTypes.LAVA_SWIMMING_SPEED,
 	};
 	
 	public static ScaleData getCachedData(final ScaleData[] cache, final ScaleType type)
