@@ -270,6 +270,22 @@ intended to be conditional will load unconditionally.
 
 `scales` keys are Pehkui scale type ids. Built-in types (all under the `pehkui:` namespace):
 
+### Pehkui Rebuilt additions
+
+These scale types are added by Pehkui Rebuilt and do not exist in upstream Pehkui:
+
+| Scale type | What it scales |
+|--------------------------------------------------------------------------------------|--------------------------------------------------|
+| `pehkui:walking_speed` | Ground walking / running speed; does not affect flying or swimming |
+| `pehkui:swimming_speed` | Water swimming speed; does not affect lava swimming, walking or flying |
+| `pehkui:lava_swimming_speed` | Lava swimming speed; does not affect water swimming, walking or flying |
+| `pehkui:pickup_range` | Horizontal item / XP orb pickup range |
+| `pehkui:knockback_resistance` | Knockback received; scale 2 halves it, 0.5 doubles it |
+| `pehkui:hunger_drain` | Food exhaustion gain speed (all sources) |
+| `pehkui:armor` | Armor value (armor bar and damage reduction); capped at 100 — see [below](#pehkuiarmor-explained) |
+
+### Upstream Pehkui types
+
 | Scale type                                                                           | What it scales                                   |
 |--------------------------------------------------------------------------------------|--------------------------------------------------|
 | `pehkui:base`                                                                        | **Root scale** — most other types derive from it |
@@ -317,6 +333,22 @@ holds. See [Stacking](#multiple-rules-stack) for how overlapping rules combine.
 > **`base` also folds in the vanilla `minecraft:scale` attribute.** Pehkui adds a `pehkui:vanilla_scale`
 > modifier to `base`, so an entity already resized through the attribute shows up here too. That fold-in
 > is what the `applyVanillaScale` / `vanillaScaleSyncBack` config keys control.
+
+### `pehkui:armor` explained
+
+`armor` multiplies the entity's armor points — the value shown on the armor bar and used to reduce incoming
+damage. It does not affect armor toughness. If the entity has no armor, this scale has no effect
+(`0 × scale = 0`).
+
+The scaled armor value is **capped at 100**. Armor above 100 cannot reduce damage any further anyway,
+because Minecraft already caps armor's damage reduction at the equivalent of 100 armor points (80%
+reduction). On top of that, Minecraft 26.4 changed how armor reduction is calculated, and armor above 100
+now crashes the game (older versions such as 1.21.1 do not crash, but values above 100 can behave
+unexpectedly and had no extra benefit). For example, full 20 armor with scale `2` gives 40 armor, scale `5`
+gives 100, and scale `10` still gives 100.
+
+This scale type does not change vanilla armor attribute limits, so it does not conflict with mods that
+extend those limits, such as AttributeFix.
 
 ## Behavior
 

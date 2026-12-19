@@ -3,6 +3,7 @@ package virtuoel.pehkui.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -46,19 +47,29 @@ public abstract class PlayerEntityMixin
 	{
 		final float widthScale = ScaleUtils.getBoundingBoxWidthScale((Entity) (Object) this);
 		final float heightScale = ScaleUtils.getBoundingBoxHeightScale((Entity) (Object) this);
-		
-		if (widthScale != 1.0F)
+		final float pickupScale = ScaleUtils.getPickupRangeScale((Entity) (Object) this);
+		final float horizontalScale = widthScale * pickupScale;
+
+		if (horizontalScale != 1.0F)
 		{
-			x *= widthScale;
-			z *= widthScale;
+			x *= horizontalScale;
+			z *= horizontalScale;
 		}
-		
+
 		if (heightScale != 1.0F)
 		{
 			y *= heightScale;
 		}
-		
+
 		return original.call(obj, x, y, z);
+	}
+
+	@ModifyArg(method = "causeFoodExhaustion(F)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/food/FoodData;addExhaustion(F)V"), index = 0)
+	private float pehkui$causeFoodExhaustion$hungerDrain(float value)
+	{
+		final float scale = ScaleUtils.getHungerDrainScale((Entity) (Object) this);
+
+		return scale != 1.0F ? value * scale : value;
 	}
 	
 	@ModifyExpressionValue(method = "attack(Lnet/minecraft/world/entity/Entity;)V", at = { @At(value = "CONSTANT", args = "floatValue=0.5F", ordinal = 1), @At(value = "CONSTANT", args = "floatValue=0.5F", ordinal = 2), @At(value = "CONSTANT", args = "floatValue=0.5F", ordinal = 3) })

@@ -16,6 +16,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -265,5 +266,61 @@ public abstract class LivingEntityMixin
 
 		// eye_height 由 getScaledDimensions 单独处理：EntityDimensions.scale 会连带缩放 eyeHeight
 		return ScaleUtils.getScaledDimensions(original, self);
+	}
+
+	@ModifyExpressionValue(method = "handleRelativeFrictionAndCalculateMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getFrictionInfluencedSpeed(F)F"))
+	private float pehkui$moveRelative$walkingSpeed(float original)
+	{
+		if (!((LivingEntity) (Object) this).onGround())
+		{
+			return original;
+		}
+
+		final float scale = ScaleUtils.getWalkingSpeedScale((Entity) (Object) this);
+
+		return scale != 1.0F ? scale * original : original;
+	}
+
+	@ModifyArg(method = "travel(Lnet/minecraft/world/phys/Vec3;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V", ordinal = 0), index = 0)
+	private float pehkui$travel$swimmingSpeed(float speed)
+	{
+		final float scale = ScaleUtils.getSwimmingSpeedScale((Entity) (Object) this);
+
+		return scale != 1.0F ? speed * scale : speed;
+	}
+
+	@ModifyArg(method = "travel(Lnet/minecraft/world/phys/Vec3;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V", ordinal = 1), index = 0)
+	private float pehkui$travel$lavaSwimmingSpeed(float speed)
+	{
+		final float scale = ScaleUtils.getLavaSwimmingSpeedScale((Entity) (Object) this);
+
+		return scale != 1.0F ? speed * scale : speed;
+	}
+
+	@ModifyExpressionValue(method = "knockback(DDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
+	private double pehkui$knockback$knockbackResistance(double original)
+	{
+		final float scale = ScaleUtils.getKnockbackResistanceScale((Entity) (Object) this);
+
+		if (scale == 1.0F || scale <= 0.0F)
+		{
+			return original;
+		}
+
+		return 1.0D - (1.0D - original) / scale;
+	}
+
+	@ModifyExpressionValue(method = "getArmorValue()I", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
+	private double pehkui$getArmorValue$armor(double original)
+	{
+		final float scale = ScaleUtils.getArmorScale((Entity) (Object) this);
+
+		if (scale == 1.0F)
+		{
+			return original;
+		}
+
+		// CombatRules 用 Mth.clamp(..., 0.2 * armor, 20)，护甲超过 100 时下界高于上界会算出异常值
+		return Math.min(original * scale, CombatRules.MAX_ARMOR / CombatRules.MIN_ARMOR_RATIO);
 	}
 }

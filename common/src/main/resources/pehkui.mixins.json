@@ -37,6 +37,7 @@
 		"DragonFireballEntityMixin",
 		"EggEntityMixin",
 		"FishingBobberEntityMixin",
+		"FoodDataMixin",
 		"NbtCompoundMixin",
 		"PigEntityMixin",
 		"ProjectileEntityMixin",
