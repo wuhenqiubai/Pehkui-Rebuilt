@@ -38,6 +38,11 @@ public class ScaleTypes
 	public static final ScaleType HELD_ITEM = register("held_item");
 	public static final ScaleType PROJECTILES = register("projectiles", ScaleModifiers.BASE_MULTIPLIER, ScaleModifiers.VANILLA_SCALE_DIVISOR);
 	public static final ScaleType EXPLOSIONS = register("explosions", ScaleModifiers.BASE_MULTIPLIER, ScaleModifiers.VANILLA_SCALE_DIVISOR);
+	public static final ScaleType SWIMMING_SPEED = register("swimming_speed");
+	public static final ScaleType PICKUP_RANGE = register("pickup_range");
+	public static final ScaleType KNOCKBACK_RESISTANCE = register("knockback_resistance");
+	public static final ScaleType HUNGER_DRAIN = register("hunger_drain");
+	public static final ScaleType ARMOR = register("armor");
 	
 	private static ScaleType register(Identifier id, ScaleType.Builder builder)
 	{

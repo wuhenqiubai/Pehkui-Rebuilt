@@ -18,6 +18,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -250,8 +251,43 @@ public abstract class LivingEntityMixin
 		}
 
 		final float scale = ScaleUtils.getWalkingSpeedScale((Entity) (Object) this);
-		
+
 		return scale != 1.0F ? scale * original : original;
+	}
+
+	@ModifyArg(method = "travelInWater(Lnet/minecraft/world/phys/Vec3;DZD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;moveRelative(FLnet/minecraft/world/phys/Vec3;)V"), index = 0)
+	private float pehkui$travelInWater$swimmingSpeed(float speed)
+	{
+		final float scale = ScaleUtils.getSwimmingSpeedScale((Entity) (Object) this);
+
+		return scale != 1.0F ? speed * scale : speed;
+	}
+
+	@ModifyExpressionValue(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
+	private double pehkui$knockback$knockbackResistance(double original)
+	{
+		final float scale = ScaleUtils.getKnockbackResistanceScale((Entity) (Object) this);
+
+		if (scale == 1.0F || scale <= 0.0F)
+		{
+			return original;
+		}
+
+		return 1.0D - (1.0D - original) / scale;
+	}
+
+	@ModifyExpressionValue(method = "getArmorValue()I", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
+	private double pehkui$getArmorValue$armor(double original)
+	{
+		final float scale = ScaleUtils.getArmorScale((Entity) (Object) this);
+
+		if (scale == 1.0F)
+		{
+			return original;
+		}
+
+		// CombatRules 的 Math.clamp(..., 0.2 * armor, 20) 在护甲超过 100 时会抛异常
+		return Math.min(original * scale, CombatRules.MAX_ARMOR / CombatRules.MIN_ARMOR_RATIO);
 	}
 	
 	@ModifyReturnValue(method = "getJumpPower(F)F", at = @At("RETURN"))

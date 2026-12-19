@@ -538,6 +538,56 @@ public class ScaleUtils
 	{
 		return getTypedScale(entity, ScaleTypes.WALKING_SPEED, tickDelta);
 	}
+
+	public static float getSwimmingSpeedScale(Entity entity)
+	{
+		return getSwimmingSpeedScale(entity, 1.0F);
+	}
+
+	public static float getSwimmingSpeedScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.SWIMMING_SPEED, tickDelta);
+	}
+
+	public static float getPickupRangeScale(Entity entity)
+	{
+		return getPickupRangeScale(entity, 1.0F);
+	}
+
+	public static float getPickupRangeScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.PICKUP_RANGE, tickDelta);
+	}
+
+	public static float getKnockbackResistanceScale(Entity entity)
+	{
+		return getKnockbackResistanceScale(entity, 1.0F);
+	}
+
+	public static float getKnockbackResistanceScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.KNOCKBACK_RESISTANCE, tickDelta);
+	}
+
+	public static float getHungerDrainScale(Entity entity)
+	{
+		return getHungerDrainScale(entity, 1.0F);
+	}
+
+	public static float getHungerDrainScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.HUNGER_DRAIN, tickDelta);
+	}
+
+	public static float getArmorScale(Entity entity)
+	{
+		return getArmorScale(entity, 1.0F);
+	}
+
+	public static float getArmorScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.ARMOR, tickDelta);
+	}
 	
 	public static float getBlockReachScale(Entity entity)
 	{

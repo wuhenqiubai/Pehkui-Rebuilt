@@ -32,6 +32,7 @@
 		"ExplosiveProjectileEntityMixin",
 		"FireballEntityMixin",
 		"FishingBobberEntityMixin",
+		"FoodDataMixin",
 		"GhastEntityShootFireballGoalMixin",
 		"ItemEntityMixin",
 		"LingeringPotionEntityMixin",

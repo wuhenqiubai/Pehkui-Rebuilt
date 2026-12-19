@@ -19,6 +19,11 @@ public class ScaleCachingUtils
 		ScaleTypes.STEP_HEIGHT,
 		ScaleTypes.HITBOX_WIDTH,
 		ScaleTypes.WIDTH,
+		ScaleTypes.SWIMMING_SPEED,
+		ScaleTypes.PICKUP_RANGE,
+		ScaleTypes.KNOCKBACK_RESISTANCE,
+		ScaleTypes.HUNGER_DRAIN,
+		ScaleTypes.ARMOR,
 	};
 	
 	public static ScaleData getCachedData(final ScaleData[] cache, final ScaleType type)
