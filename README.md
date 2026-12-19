@@ -11,8 +11,8 @@ Most players install Pehkui because another mod requires it. Mod developers can 
 ## Current Branch Status
 
 - Minecraft target: `26.4.1`
-- Mod version: `3.9.4+26.4.1`
-- Fabric: Loader `0.20.1`, Fabric API `0.169.5+26.4.1` (loadable by Quilt via its Fabric compatibility)
+- Mod version: `3.10.0+26.4.1`
+- Fabric: Loader `0.20.1`, Fabric API `0.170.0+26.4.1` (loadable by Quilt via its Fabric compatibility)
 - NeoForge: `26.4.1.0-beta`
 - Project layout: Architectury multi-platform (`common` / `fabric` / `neoforge`)
 
@@ -20,11 +20,11 @@ Most players install Pehkui because another mod requires it. Mod developers can 
 
 | MC version range | Mod version tag | Update conditions        | Version positioning | Support status |
 |------------------|-----------------|--------------------------|---------------------|----------------|
-| 1.21 / 1.21.1    | 3.9.2           | Active updates           | Mainstream          | Active         |
+| 1.21 / 1.21.1    | 3.10.0          | Active updates           | Mainstream          | Active         |
 | 1.21.2‑1.21.4    | 3.8.5           | Update as needed         | Transitional        | Passive        |
 | 1.21.5-1.21.10   | 3.8.4           | Update as needed         | Transitional        | Passive        |
 | 1.21.11-26.3     | 3.9.1           | Active updates           | Mainstream          | Active         |
-| 26.4    | 3.9.4           | Highest‑priority updates        | Mainstream     | Active         |
+| 26.4             | 3.10.0          | Highest‑priority updates | Mainstream          | Active         |
 
 ## Origin
 
@@ -37,7 +37,7 @@ Each supported Minecraft version lives on its own branch. Branches are **single-
 Two branch layouts exist:
 
 - **Multi-platform (Architectury)** — e.g. `26.3`: one branch builds both Fabric and NeoForge from `common` / `fabric` / `neoforge` submodules. `common` holds platform-agnostic code only (no loader imports); platform differences are bridged through `virtuoel.pehkui.util.Platform` and implemented per platform. Platform-specific classes and mixins live under `virtuoel.pehkui.<platform>.*` — required because NeoForge's JPMS rejects two modules exporting the same package.
-- **Single-loader (legacy)** — e.g. `fabric/1.21.11`, `neoforge/26.2`: one branch per loader, mixins flattened into `mixin/` (server) and `mixin/client/`.
+- **Single-loader (legacy)** — e.g. `fabric/1.21.11`, `neoforge/1.21.10`: one branch per loader, mixins flattened into `mixin/` (server) and `mixin/client/`.
 
 To port to a new Minecraft version, copy this skeleton to a new branch and adjust the mixin injection-point method descriptors for the new mappings. Version differences are isolated by branches rather than by in-tree compat code.
 
