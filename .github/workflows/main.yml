@@ -7,8 +7,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      BUILD_NUMBER: ${{ github.run_number }}  # Pehkui 的 build.gradle 用 BUILD_NUMBER 生成唯一 jar 名（build.N- 前缀）
     steps:
       - name: 从仓库拉取代码
         uses: actions/checkout@v4
@@ -18,12 +16,12 @@ jobs:
         uses: christian-draeger/read-properties@1.1.1
         with:
           path: gradle.properties
-          properties: 'mod_version archives_base_name minecraft_version'
+          properties: 'mod_version archives_name minecraft_version'
 
-      - name: 配置Java环境 使用Java21 # 由于Java版本在build.gradle中写的 无法获取到 如果修改了build.gradle需要手动修改下面的java-version
+      - name: 配置Java环境 使用Java25 # 与 build.gradle 的 release = 25 保持一致，修改 build.gradle 时需要同步下面的 java-version
         uses: actions/setup-java@v4
         with:
-          java-version: '21'
+          java-version: '25'
           distribution: 'temurin'
 
       - name: 让./gradlew脚本在Linux环境中可执行 # 不加可能会爆 permission denied
@@ -36,8 +34,10 @@ jobs:
       - name: 构建Mod # 如果失败请检查代码是否有错误
         run: ./gradlew build
 
-      - name: 发布构建产物 # jar 名带 build.<run_number> 每次构建唯一
+      - name: 发布构建产物 # 两个平台的 jar 分别在各自模块的 build/libs 下
         uses: actions/upload-artifact@v4.3.3
         with:
-          name: "${{ steps.properties.outputs.archives_base_name }}-${{ steps.properties.outputs.mod_version }}+build.${{ github.run_number }}-${{ steps.properties.outputs.minecraft_version }}"
-          path: build/libs/${{ steps.properties.outputs.archives_base_name }}-${{ steps.properties.outputs.mod_version }}+build.${{ github.run_number }}-${{ steps.properties.outputs.minecraft_version }}.jar
+          name: "${{ steps.properties.outputs.archives_name }}-${{ steps.properties.outputs.mod_version }}+${{ steps.properties.outputs.minecraft_version }}"
+          path: |
+            fabric/build/libs/${{ steps.properties.outputs.archives_name }}-fabric-${{ steps.properties.outputs.mod_version }}+${{ steps.properties.outputs.minecraft_version }}.jar
+            neoforge/build/libs/${{ steps.properties.outputs.archives_name }}-neoforge-${{ steps.properties.outputs.mod_version }}+${{ steps.properties.outputs.minecraft_version }}.jar

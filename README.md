@@ -10,10 +10,10 @@ Most players install Pehkui because another mod requires it. Mod developers can 
 
 ## Current Branch Status
 
-- Minecraft target: `26.4`
-- Mod version: `3.9.1+26.4`
-- Fabric: Loader `0.20.1`, Fabric API `0.169.3+26.4` (loadable by Quilt via its Fabric compatibility)
-- NeoForge: `26.4.0.00-beta`
+- Minecraft target: `26.4.1`
+- Mod version: `3.9.4+26.4.1`
+- Fabric: Loader `0.20.1`, Fabric API `0.169.5+26.4.1` (loadable by Quilt via its Fabric compatibility)
+- NeoForge: `26.4.1.0-beta`
 - Project layout: Architectury multi-platform (`common` / `fabric` / `neoforge`)
 
 ## Version support status
@@ -23,8 +23,8 @@ Most players install Pehkui because another mod requires it. Mod developers can 
 | 1.21 / 1.21.1    | 3.9.2           | Active updates           | Mainstream          | Active         |
 | 1.21.2‑1.21.4    | 3.8.5           | Update as needed         | Transitional        | Passive        |
 | 1.21.5-1.21.10   | 3.8.4           | Update as needed         | Transitional        | Passive        |
-| 1.21.11-26.3     | 3.9.0           | Active updates           | Mainstream          | Active         |
-| 26.4    | 3.9.1           | Highest‑priority updates        | Mainstream     | Active         |
+| 1.21.11-26.3     | 3.9.1           | Active updates           | Mainstream          | Active         |
+| 26.4    | 3.9.4           | Highest‑priority updates        | Mainstream     | Active         |
 
 ## Origin
 
@@ -64,7 +64,7 @@ Minecraft 1.21.11 moved entity/item rendering onto the `EntityRenderState` / `En
 
 ## Downloads
 
-Use the approved Modrinth or CurseForge project page when available. For development builds, run the **「开发版 | Dev Version」** workflow from the **Actions** page of this repository: choose a version branch, click **Run workflow**, and download the built jar from the workflow's **Artifacts**. Each build is numbered by the run, so jars never collide.
+Use the approved Modrinth or CurseForge project page when available. For development builds, run the **「开发版 | Dev Version」** workflow from the **Actions** page of this repository: choose a version branch, click **Run workflow**, and download the built jar from the workflow's **Artifacts**. Both the Fabric and NeoForge jars are uploaded as workflow artifacts.
 
 ## For Developers
 
