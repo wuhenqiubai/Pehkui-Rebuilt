@@ -227,19 +227,19 @@ public abstract class LivingEntityMixin
 	}
 
 	@ModifyReturnValue(method = "getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions;", at = @At("RETURN"))
-	private EntityDimensions pehkui$getDimensions(EntityDimensions original)
+	private EntityDimensions pehkui$getDimensions(EntityDimensions original, @Local(argsOnly = true) Pose pose)
 	{
 		final LivingEntity self = (LivingEntity) (Object) this;
 		final float vanillaScale = ScaleUtils.getVanillaScale(self);
 
-		if (vanillaScale != 1.0F && Platform.INSTANCE.getApplyVanillaScale() && self.getPose() != Pose.SLEEPING && !original.fixed())
+		if (vanillaScale != 1.0F && Platform.INSTANCE.getApplyVanillaScale() && pose != Pose.SLEEPING && !original.fixed())
 		{
 			// vanilla 已把原版 scale 属性应用到 getDimensions（getDefaultDimensions(pose).scale(getScale())），
 			// 而 Pehkui 的 BASE 已折入原版 scale，这里抵消以避免双重叠加
 			original = original.scale(1.0F / vanillaScale, 1.0F / vanillaScale);
 		}
 
-		return ScaleUtils.getScaledDimensions(original, self);
+		return ScaleUtils.getScaledDimensions(original, self, pose);
 	}
 
 	@ModifyExpressionValue(method = "handleRelativeFrictionAndCalculateMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getFrictionInfluencedSpeed(F)F"))

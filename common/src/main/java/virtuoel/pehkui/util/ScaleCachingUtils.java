@@ -24,6 +24,9 @@ public class ScaleCachingUtils
 		ScaleTypes.KNOCKBACK_RESISTANCE,
 		ScaleTypes.HUNGER_DRAIN,
 		ScaleTypes.ARMOR,
+		ScaleTypes.WATER_VISIBILITY,
+		ScaleTypes.LAVA_VISIBILITY,
+		ScaleTypes.SNEAKING_EYE_HEIGHT,
 		ScaleTypes.LAVA_SWIMMING_SPEED,
 	};
 	
