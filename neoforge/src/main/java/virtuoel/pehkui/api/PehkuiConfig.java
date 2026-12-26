@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import org.jetbrains.annotations.ApiStatus;
 
@@ -259,7 +260,7 @@ public class PehkuiConfig
 						ScaleRegistries.register(
 							ScaleRegistries.SCALE_MODIFIERS,
 							Pehkui.id("clamping", path),
-							new ClampingScaleModifier(min::get, max::get, 0.0F)
+							new ClampingScaleModifier(safeConfigValue(min, defaultMin), safeConfigValue(max, defaultMax), 0.0F)
 						)
 					);
 
@@ -270,6 +271,22 @@ public class PehkuiConfig
 
 			builder.pop();
 		}
+	}
+
+	// 退出世界后 SERVER 配置会被卸载，期间客户端查询缩放时退回默认上下限
+	private static Supplier<Double> safeConfigValue(final ModConfigSpec.DoubleValue value, final double fallback)
+	{
+		return () ->
+		{
+			try
+			{
+				return value.get();
+			}
+			catch (final IllegalStateException e)
+			{
+				return fallback;
+			}
+		};
 	}
 
 	@SafeVarargs
