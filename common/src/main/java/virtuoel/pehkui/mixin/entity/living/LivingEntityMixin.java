@@ -22,6 +22,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ScaffoldingBlock;
 import net.minecraft.world.phys.AABB;
@@ -271,12 +272,14 @@ public abstract class LivingEntityMixin
 	@ModifyExpressionValue(method = "handleRelativeFrictionAndCalculateMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getFrictionInfluencedSpeed(F)F"))
 	private float pehkui$moveRelative$walkingSpeed(float original)
 	{
-		if (!((LivingEntity) (Object) this).onGround())
+		final LivingEntity self = (LivingEntity) (Object) this;
+
+		if (!self.onGround() && (self.onClimbable() || (self instanceof Player player && player.getAbilities().flying)))
 		{
 			return original;
 		}
 
-		final float scale = ScaleUtils.getWalkingSpeedScale((Entity) (Object) this);
+		final float scale = ScaleUtils.getWalkingSpeedScale(self);
 
 		return scale != 1.0F ? scale * original : original;
 	}
