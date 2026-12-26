@@ -11,7 +11,7 @@ Most players install Pehkui because another mod requires it. Mod developers can 
 ## Current Branch Status
 
 - Minecraft target: `26.2`
-- Mod version: `3.9.0+26.2`
+- Mod version: `3.11.0+26.2`
 - Fabric: Loader `0.19.5`, Fabric API `0.161.0+26.2` (loadable by Quilt via its Fabric compatibility)
 - NeoForge: `26.2.0.93`
 - Project layout: Architectury multi-platform (`common` / `fabric` / `neoforge`)
