@@ -12,6 +12,7 @@
 		"entity.ThreadSafeScaledEntityMixin",
 		"entity.ThreadUnsafeScaledEntityMixin",
 		"entity.ai.FoxEntityMateGoalMixin",
+		"entity.living.LivingEntityKnockbackResistanceMixin",
 		"entity.mob.AnimalEntityMixin",
 		"entity.mob.SlimeEntityMixin",
 		"entity.player.PlayerEntityMixin",

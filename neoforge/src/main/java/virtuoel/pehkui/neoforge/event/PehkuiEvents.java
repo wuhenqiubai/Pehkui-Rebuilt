@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.entity.living.MobSplitEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import virtuoel.pehkui.Pehkui;
@@ -66,6 +67,17 @@ public class PehkuiEvents
 			final boolean affectPlayers = PehkuiConfig.COMMON.scaleRulesAffectPlayers.get();
 
 			ScaleRules.applyRuleToEntity(entity, (ServerLevel) level, affectPlayers || !(entity instanceof Player));
+		}
+	}
+
+	@SubscribeEvent
+	public static void onLivingKnockBack(final LivingKnockBackEvent event)
+	{
+		final float scale = ScaleUtils.getKnockbackResistanceScale(event.getEntity());
+
+		if (scale != 1.0F && scale > 0.0F)
+		{
+			event.setStrength(event.getStrength() / scale);
 		}
 	}
 }
