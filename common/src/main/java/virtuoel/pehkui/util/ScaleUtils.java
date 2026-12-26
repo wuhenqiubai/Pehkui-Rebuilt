@@ -370,9 +370,19 @@ public class ScaleUtils
 	 */
 	public static EntityDimensions getScaledDimensions(EntityDimensions original, Entity entity)
 	{
+		return getScaledDimensions(original, entity, entity.getPose());
+	}
+
+	public static EntityDimensions getScaledDimensions(EntityDimensions original, Entity entity, Pose pose)
+	{
 		final float widthScale = getBoundingBoxWidthScale(entity);
 		final float heightScale = getBoundingBoxHeightScale(entity);
-		final float eyeHeightScale = getEyeHeightScale(entity);
+		float eyeHeightScale = getEyeHeightScale(entity);
+
+		if (pose == Pose.CROUCHING)
+		{
+			eyeHeightScale *= getSneakingEyeHeightScale(entity);
+		}
 
 		if (widthScale == 1.0F && heightScale == 1.0F && eyeHeightScale == 1.0F)
 		{
@@ -383,7 +393,7 @@ public class ScaleUtils
 
 		// fixed() 的尺寸按 scale() 的约定完全不参与缩放，眼高同样不动；
 		// 睡眠姿势下原版眼高另有语义，沿用上游 compat1204minus 的处理，不缩放
-		if (original.fixed() || entity.getPose() == Pose.SLEEPING)
+		if (original.fixed() || pose == Pose.SLEEPING)
 		{
 			return scaled;
 		}
@@ -406,6 +416,16 @@ public class ScaleUtils
 		return getTypedScale(entity, ScaleTypes.EYE_HEIGHT, tickDelta);
 	}
 	
+	public static float getSneakingEyeHeightScale(Entity entity)
+	{
+		return getSneakingEyeHeightScale(entity, 1.0F);
+	}
+
+	public static float getSneakingEyeHeightScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.SNEAKING_EYE_HEIGHT, tickDelta);
+	}
+
 	public static float getThirdPersonScale(Entity entity, float tickDelta)
 	{
 		return getTypedScale(entity, ScaleTypes.THIRD_PERSON, tickDelta);
@@ -743,6 +763,26 @@ public class ScaleUtils
 		return getConfigurableTypedScale(entity, ScaleTypes.EXPLOSIONS, () -> Platform.INSTANCE.getScaledExplosions(), tickDelta);
 	}
 	
+	public static float getWaterVisibilityScale(Entity entity)
+	{
+		return getWaterVisibilityScale(entity, 1.0F);
+	}
+
+	public static float getWaterVisibilityScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.WATER_VISIBILITY, tickDelta);
+	}
+
+	public static float getLavaVisibilityScale(Entity entity)
+	{
+		return getLavaVisibilityScale(entity, 1.0F);
+	}
+
+	public static float getLavaVisibilityScale(Entity entity, float tickDelta)
+	{
+		return getTypedScale(entity, ScaleTypes.LAVA_VISIBILITY, tickDelta);
+	}
+
 	public static float getConfigurableTypedScale(Entity entity, ScaleType type, Supplier<Boolean> config, float tickDelta)
 	{
 		return config.get() ? getTypedScale(entity, type, tickDelta) : type.getDefaultBaseScale();
