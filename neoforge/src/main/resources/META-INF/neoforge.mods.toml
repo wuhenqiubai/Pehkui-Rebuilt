@@ -28,6 +28,6 @@ config="${mod_id}-neoforge.mixins.json"
 [[dependencies.${mod_id}]]
     modId="minecraft"
     type="required"
-    versionRange="${minecraft_version_range}"
+versionRange = "${minecraft_version_range_neoforge}"
     ordering="NONE"
     side="BOTH"

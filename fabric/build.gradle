@@ -33,8 +33,7 @@ processResources {
 	// 不是 1.21.11 那份的 ${minecraft_version} —— 两个键都要绑，否则模板展开会报 Missing property
 	def replaceProperties = [
 		version                 : project.version,
-		minecraft_version       : project.minecraft_version,
-		minecraft_version_range : project.minecraft_version_range,
+		minecraft_version_range_fabric: project.minecraft_version_range_fabric
 	]
 	inputs.properties replaceProperties
 	filesMatching('fabric.mod.json') {
