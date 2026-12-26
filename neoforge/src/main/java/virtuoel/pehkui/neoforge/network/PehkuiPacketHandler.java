@@ -1,6 +1,6 @@
 package virtuoel.pehkui.neoforge.network;
 
-import virtuoel.pehkui.neoforge.PehkuiClient;
+import virtuoel.pehkui.neoforge.client.PehkuiClient;
 import virtuoel.pehkui.network.ConfigSyncPayload;
 import virtuoel.pehkui.network.DebugPayload;
 import virtuoel.pehkui.network.ScalePayload;

@@ -26,6 +26,7 @@ import virtuoel.pehkui.util.ModLoaderUtils;
 import virtuoel.pehkui.util.MulticonnectCompatibility;
 import virtuoel.pehkui.util.Platform;
 import virtuoel.pehkui.util.VanillaScaleSyncBack;
+import virtuoel.pehkui.fabric.platform.PlatformImpl;
 
 public class PehkuiFabric implements ModInitializer
 {
