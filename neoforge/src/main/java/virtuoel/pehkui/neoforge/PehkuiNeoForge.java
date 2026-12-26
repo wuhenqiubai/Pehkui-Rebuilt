@@ -19,6 +19,9 @@ import virtuoel.pehkui.util.ImmersivePortalsCompatibility;
 import virtuoel.pehkui.util.MulticonnectCompatibility;
 import virtuoel.pehkui.util.Platform;
 import virtuoel.pehkui.util.VanillaScaleSyncBack;
+import virtuoel.pehkui.neoforge.command.CommandUtilsImpl;
+import virtuoel.pehkui.neoforge.platform.PlatformImpl;
+import virtuoel.pehkui.neoforge.event.PehkuiEvents;
 
 @Mod(Pehkui.MOD_ID)
 public class PehkuiNeoForge
