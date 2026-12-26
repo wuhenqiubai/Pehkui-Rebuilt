@@ -17,7 +17,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import virtuoel.pehkui.Pehkui;
 import virtuoel.pehkui.api.ScaleOperations;
 import virtuoel.pehkui.api.ScaleRegistries;
-import virtuoel.pehkui.mixin.OperationArgumentTypeAccessor;
+import virtuoel.pehkui.mixin.command.OperationArgumentTypeAccessor;
 import virtuoel.pehkui.util.ReflectionUtils;
 
 public class ScaleOperationArgumentType implements ArgumentType<ScaleOperationArgumentType.Operation>
