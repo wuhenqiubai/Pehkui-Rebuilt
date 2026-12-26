@@ -61,7 +61,7 @@ fail() {
   exit 1
 }
 
-TYPES=(walking_speed swimming_speed lava_swimming_speed pickup_range knockback_resistance hunger_drain armor)
+TYPES=(walking_speed swimming_speed lava_swimming_speed pickup_range knockback_resistance hunger_drain armor water_visibility lava_visibility sneaking_eye_height)
 SEL="@e[type=minecraft:zombie,limit=1]"
 EXEC="execute in minecraft:overworld positioned 0 150 0 run"
 
@@ -107,8 +107,8 @@ SCALE_TWOS="$(printf '%s\n' "$CLEAN_LOG" | awk '/Scale: 2([^0-9.]|$)/ { c++ } EN
 SUMMONED="$(printf '%s\n' "$CLEAN_LOG" | awk '/Summoned new Zombie/ { c++ } END { print c + 0 }')"
 NO_ENTITY="$(printf '%s\n' "$CLEAN_LOG" | awk '/No entity was found|Unable to summon|unexpected error/ { c++ } END { print c + 0 }')"
 
-if [[ "$SCALE_TWOS" -ne 7 || "$SUMMONED" -lt 1 || "$NO_ENTITY" -ne 0 ]]; then
-  fail "server smoke test FAILED ($PLATFORM): scale2=$SCALE_TWOS/7 summoned=$SUMMONED errors=$NO_ENTITY"
+if [[ "$SCALE_TWOS" -ne 10 || "$SUMMONED" -lt 1 || "$NO_ENTITY" -ne 0 ]]; then
+  fail "server smoke test FAILED ($PLATFORM): scale2=$SCALE_TWOS/10 summoned=$SUMMONED errors=$NO_ENTITY"
 fi
 
-echo "server smoke test OK ($PLATFORM): 7/7 scale types"
+echo "server smoke test OK ($PLATFORM): 10/10 scale types"
