@@ -5,19 +5,19 @@
 	"compatibilityLevel": "JAVA_25",
 	"plugin": "virtuoel.pehkui.mixin.PehkuiMixinConfigPlugin",
 	"mixins": [
-		"BoatEntityMixin",
-		"ChestBoatEntityMixin",
-		"EntityMixin",
-		"PreEntityTickMixin",
-		"SplashPotionEntityMixin",
-		"ThreadSafeScaledEntityMixin",
-		"ThreadUnsafeScaledEntityMixin"
+		"entity.EntityMixin",
+		"entity.PreEntityTickMixin",
+		"entity.ThreadSafeScaledEntityMixin",
+		"entity.ThreadUnsafeScaledEntityMixin",
+		"entity.projectile.SplashPotionEntityMixin",
+		"entity.vehicle.BoatEntityMixin",
+		"entity.vehicle.ChestBoatEntityMixin"
 	],
 	"client": [
-		"client.CameraMixin",
-		"client.EntityRenderStateMixin",
-		"client.InGameHudMixin",
-		"client.InGameOverlayRendererMixin"
+		"client.gui.InGameHudMixin",
+		"client.render.CameraMixin",
+		"client.render.EntityRenderStateMixin",
+		"client.render.InGameOverlayRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
