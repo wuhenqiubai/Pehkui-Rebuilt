@@ -32,6 +32,7 @@ import virtuoel.pehkui.util.ImmersivePortalsCompatibility;
 import virtuoel.pehkui.util.MulticonnectCompatibility;
 import virtuoel.pehkui.util.Platform;
 import virtuoel.pehkui.util.VanillaScaleSyncBack;
+import virtuoel.pehkui.fabric.platform.PlatformImpl;
 
 @ApiStatus.Internal
 public class PehkuiFabric implements ModInitializer

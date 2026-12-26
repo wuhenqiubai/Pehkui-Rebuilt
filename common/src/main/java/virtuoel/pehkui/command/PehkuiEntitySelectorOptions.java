@@ -13,7 +13,7 @@ import virtuoel.pehkui.api.ScaleRegistries;
 import virtuoel.pehkui.api.ScaleType;
 import virtuoel.pehkui.api.ScaleTypes;
 import virtuoel.pehkui.command.argument.ScaleTypeArgumentType;
-import virtuoel.pehkui.mixin.EntitySelectorOptionsInvoker;
+import virtuoel.pehkui.mixin.command.EntitySelectorOptionsInvoker;
 import virtuoel.pehkui.util.CommandUtils;
 import virtuoel.pehkui.util.I18nUtils;
 import virtuoel.pehkui.util.PehkuiEntityExtensions;

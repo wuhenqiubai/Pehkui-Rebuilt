@@ -2,7 +2,7 @@ package virtuoel.pehkui.neoforge.network;
 
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import virtuoel.pehkui.neoforge.PehkuiClient;
+import virtuoel.pehkui.neoforge.client.PehkuiClient;
 import virtuoel.pehkui.network.DebugPayload;
 import virtuoel.pehkui.network.ScalePayload;
 
