@@ -20,6 +20,7 @@ import virtuoel.pehkui.neoforge.data.ScaleRuleLoader;
 import virtuoel.pehkui.neoforge.data.ScaleRules;
 import virtuoel.pehkui.util.ScaleUtils;
 import virtuoel.pehkui.Pehkui;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 
 /**
  * NeoForge 原生事件处理器，替代部分 Mixin 注入（减少 mixin）。在 {@link Pehkui} 构造器中手动注册到 {@code NeoForge.EVENT_BUS}。
@@ -109,4 +110,15 @@ public class PehkuiEvents
 			ScaleRules.applyRuleToEntity(entity, (ServerLevel) level, affectPlayers || !(entity instanceof Player));
 		}
 	}
+	@SubscribeEvent
+	public static void onLivingKnockBack(final LivingKnockBackEvent event)
+	{
+		final float scale = ScaleUtils.getKnockbackResistanceScale(event.getEntity());
+
+		if (scale != 1.0F && scale > 0.0F)
+		{
+			event.setStrength(event.getStrength() / scale);
+		}
+	}
+
 }
