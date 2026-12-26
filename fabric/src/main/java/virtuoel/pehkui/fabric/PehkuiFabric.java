@@ -22,6 +22,7 @@ import virtuoel.pehkui.api.ScaleTypes;
 import virtuoel.pehkui.command.PehkuiEntitySelectorOptions;
 import virtuoel.pehkui.data.ScaleRuleLoader;
 import virtuoel.pehkui.data.ScaleRules;
+import virtuoel.pehkui.fabric.platform.PlatformImpl;
 import virtuoel.pehkui.network.ConfigSyncPayload;
 import virtuoel.pehkui.network.DebugPayload;
 import virtuoel.pehkui.network.ScalePayload;

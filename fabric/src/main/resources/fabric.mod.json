@@ -40,7 +40,7 @@
 		],
 		"client":
 		[
-			"virtuoel.pehkui.fabric.PehkuiClientFabric"
+			"virtuoel.pehkui.fabric.client.PehkuiClientFabric"
 		],
 		"modmenu":
 		[

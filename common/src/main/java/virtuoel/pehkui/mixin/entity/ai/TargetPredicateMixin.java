@@ -1,0 +1,31 @@
+package virtuoel.pehkui.mixin.entity.ai;
+
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import virtuoel.pehkui.util.ScaleUtils;
+
+@Mixin(TargetingConditions.class)
+public class TargetPredicateMixin
+{
+	@Shadow
+	private boolean testInvisible;
+	
+	@ModifyExpressionValue(method = "test", at = @At(value = "CONSTANT", args = "doubleValue=2.0D"))
+	private double pehkui$test$minDistance(double value, @Nullable LivingEntity baseEntity, LivingEntity targetEntity)
+	{
+		if (testInvisible)
+		{
+			final float scale = ScaleUtils.getVisibilityScale(targetEntity);
+			
+			return scale != 1.0F ? value * scale : value;
+		}
+		
+		return value;
+	}
+}
