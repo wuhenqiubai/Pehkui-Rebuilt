@@ -271,18 +271,6 @@ public abstract class LivingEntityMixin
 		return scale != 1.0F ? speed * scale : speed;
 	}
 
-	@ModifyExpressionValue(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
-	private double pehkui$knockback$knockbackResistance(double original)
-	{
-		final float scale = ScaleUtils.getKnockbackResistanceScale((Entity) (Object) this);
-
-		if (scale == 1.0F || scale <= 0.0F)
-		{
-			return original;
-		}
-
-		return 1.0D - (1.0D - original) / scale;
-	}
 
 	@ModifyExpressionValue(method = "getArmorValue()I", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
 	private double pehkui$getArmorValue$armor(double original)
