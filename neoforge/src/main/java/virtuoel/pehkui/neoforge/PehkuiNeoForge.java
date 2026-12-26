@@ -2,10 +2,12 @@ package virtuoel.pehkui.neoforge;
 
 import org.jetbrains.annotations.ApiStatus;
 
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -15,6 +17,7 @@ import virtuoel.pehkui.api.ScaleOperations;
 import virtuoel.pehkui.api.ScaleTypes;
 import virtuoel.pehkui.command.PehkuiEntitySelectorOptions;
 import virtuoel.pehkui.neoforge.command.CommandUtilsImpl;
+import virtuoel.pehkui.neoforge.event.PehkuiClientEvents;
 import virtuoel.pehkui.neoforge.event.PehkuiEvents;
 import virtuoel.pehkui.neoforge.network.PehkuiPacketHandler;
 import virtuoel.pehkui.neoforge.platform.PlatformImpl;
@@ -55,6 +58,11 @@ public class PehkuiNeoForge
 
 		NeoForge.EVENT_BUS.register(this);
 		NeoForge.EVENT_BUS.register(PehkuiEvents.class);
+
+		if (FMLEnvironment.dist == Dist.CLIENT)
+		{
+			NeoForge.EVENT_BUS.register(PehkuiClientEvents.class);
+		}
 
 		GravityChangerCompatibility.INSTANCE.getClass();
 		ImmersivePortalsCompatibility.INSTANCE.getClass();

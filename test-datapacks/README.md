@@ -49,6 +49,7 @@ cp -r test-datapacks/01-valid-rule-test run/world/datapacks/
 | `10_spider_tag` | 蜘蛛 | 标签条件 `#minecraft:arthropod` 命中（1.21.1 是单数；26.x 才叫 `arthropods`），width = 1.4 |
 | `11_vindicator_persist` | 卫道士 | height = 1.6，`persist: true` → 写入 NBT，`/reload` 后仍在 |
 | `12_husk_team` | 尸壳 | 需先 `/team add boss` + `/team join boss @e[type=husk]`，然后 width = 1.25 |
+| `13_rebuilt_types` | 村民 | 3.11.0 新增类型（water_visibility / lava_visibility / sneak eye height）均能正常解析 |
 
 **关键回归点**：`03`+`04` 必须叠加成 2.25。如果只得到 1.5，说明「多规则叠加」退回了「只有最高优先级生效」。
 

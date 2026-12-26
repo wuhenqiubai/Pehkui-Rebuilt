@@ -1,0 +1,14 @@
+{
+	"name": "Rebuilt 扩展类型",
+	"description": "验证 3.11.0 新增类型的规则解析",
+	"conditions": {
+		"type": [
+			"minecraft:villager"
+		]
+	},
+	"scales": {
+		"pehkui:water_visibility": 1.5,
+		"pehkui:lava_visibility": 1.5,
+		"pehkui:sneaking_eye_height": 0.8
+	}
+}

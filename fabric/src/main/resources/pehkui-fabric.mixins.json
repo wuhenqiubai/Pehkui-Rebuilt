@@ -25,6 +25,7 @@
 		"client.gui.InventoryScreenMixin",
 		"client.network.ClientPlayNetworkHandlerMixin",
 		"client.render.CameraMixin",
+		"client.render.FogRendererMixin",
 		"client.render.InGameOverlayRendererMixin"
 	],
 	"injectors": {
