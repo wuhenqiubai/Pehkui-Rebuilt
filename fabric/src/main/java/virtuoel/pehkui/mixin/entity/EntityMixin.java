@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -250,9 +251,9 @@ public abstract class EntityMixin implements PehkuiEntityExtensions
 	}
 	
 	@ModifyReturnValue(method = "getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions;", at = @At("RETURN"))
-	private EntityDimensions pehkui$getDimensions(EntityDimensions original)
+	private EntityDimensions pehkui$getDimensions(EntityDimensions original, @Local(argsOnly = true) Pose pose)
 	{
-		return ScaleUtils.getScaledDimensions(original, (Entity) (Object) this);
+		return ScaleUtils.getScaledDimensions(original, (Entity) (Object) this, pose);
 	}
 	
 	@Inject(at = @At("HEAD"), method = "startSeenByPlayer")

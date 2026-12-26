@@ -200,13 +200,13 @@ public abstract class LivingEntityMixin
 		return scale == 1.0F ? value : value * scale;
 	}
 
-	@ModifyReturnValue(method = "getDimensions", at = @At("RETURN"))
-	private EntityDimensions pehkui$getDimensions(EntityDimensions original)
+	@ModifyReturnValue(method = "getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions;", at = @At("RETURN"))
+	private EntityDimensions pehkui$getDimensions(EntityDimensions original, @Local(argsOnly = true) Pose pose)
 	{
 		final LivingEntity self = (LivingEntity) (Object) this;
 		final float vanillaScale = ScaleUtils.getVanillaScale(self);
 
-		if (vanillaScale != 1.0F && Platform.INSTANCE.getApplyVanillaScale() && self.getPose() != Pose.SLEEPING && !original.fixed())
+		if (vanillaScale != 1.0F && Platform.INSTANCE.getApplyVanillaScale() && pose != Pose.SLEEPING && !original.fixed())
 		{
 			// vanilla 已把原版 scale 属性应用到 getDimensions（getDefaultDimensions(pose).scale(getScale())），
 			// 而 Pehkui 的 BASE 已折入原版 scale，这里抵消以避免双重叠加
@@ -215,7 +215,7 @@ public abstract class LivingEntityMixin
 
 		// eye_height 由 getScaledDimensions 单独处理：EntityDimensions.scale 会连带缩放 eyeHeight，
 		// 导致 hitbox 缩放把眼高一起带走，所以那里会按 eyeHeightScale 重新算眼高
-		return ScaleUtils.getScaledDimensions(original, self);
+		return ScaleUtils.getScaledDimensions(original, self, pose);
 	}
 
 	@ModifyReturnValue(method = "getJumpPower(F)F", at = @At("RETURN"))

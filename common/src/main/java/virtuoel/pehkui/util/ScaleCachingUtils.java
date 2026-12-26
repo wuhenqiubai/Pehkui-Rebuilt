@@ -25,6 +25,9 @@ public class ScaleCachingUtils
 		ScaleTypes.KNOCKBACK_RESISTANCE,
 		ScaleTypes.HUNGER_DRAIN,
 		ScaleTypes.ARMOR,
+		ScaleTypes.WATER_VISIBILITY,
+		ScaleTypes.LAVA_VISIBILITY,
+		ScaleTypes.SNEAKING_EYE_HEIGHT,
 	};
 	
 	public static ScaleData getCachedData(final ScaleData[] cache, final ScaleType type)

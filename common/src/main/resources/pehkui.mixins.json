@@ -75,6 +75,8 @@
 		"client.render.entity.ItemFrameEntityRendererMixin",
 		"client.render.entity.PlayerEntityRendererMixin",
 		"client.render.entity.ShulkerEntityRendererMixin",
+		"client.render.fog.LavaFogEnvironmentMixin",
+		"client.render.fog.WaterFogEnvironmentMixin",
 		"client.render.item.ItemRendererMixin",
 		"client.render.world.GameRendererMixin",
 		"client.render.world.WorldRendererMixin",
